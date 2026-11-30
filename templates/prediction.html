@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Live Fatigue Monitoring | DriveGuard AI</title>
+
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            min-height: 100vh;
+
+            font-family: 'Inter', sans-serif;
+
+            color: #18213c;
+
+            background:
+                radial-gradient(
+                    circle at 8% 10%,
+                    rgba(99, 91, 255, 0.12),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 92% 18%,
+                    rgba(0, 194, 255, 0.10),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 85% 90%,
+                    rgba(239, 93, 168, 0.09),
+                    transparent 30%
+                ),
+
+                #f8faff;
+
+            overflow-x: hidden;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        .container {
+            width: 94%;
+            max-width: 1450px;
+            margin: auto;
+        }
+
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+
+        .navbar {
+            width: 100%;
+            height: 82px;
+
+            background: rgba(255, 255, 255, 0.94);
+
+            backdrop-filter: blur(18px);
+
+            display: flex;
+            align-items: center;
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            z-index: 1000;
+
+            border-bottom: 1px solid #e8ecf7;
+
+            box-shadow:
+                0 5px 25px rgba(40, 55, 110, 0.06);
+        }
+
+
+        .nav-container {
+            width: 94%;
+            max-width: 1450px;
+
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+
+            font-size: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #635bff,
+                    #00c2ff
+                );
+
+            box-shadow:
+                0 10px 25px rgba(99, 91, 255, 0.28);
+        }
+
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+            color: #17203c;
+        }
+
+
+        .logo-text span {
+            color: #635bff;
+        }
+
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 34px;
+        }
+
+
+        .nav-links a {
+            color: #58617a;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+            position: relative;
+        }
+
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #635bff;
+        }
+
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            width: 0;
+
+            height: 2px;
+
+            left: 0;
+
+            bottom: -8px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #635bff,
+                    #00c2ff
+                );
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+
+        .stop-nav-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 12px 21px;
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef5d91,
+                    #d94779
+                );
+
+            box-shadow:
+                0 9px 20px rgba(239, 93, 145, 0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .stop-nav-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 14px 30px rgba(239, 93, 145, 0.35);
+        }
+
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+
+        .monitor-page {
+            padding: 120px 0 65px;
+        }
+
+
+
+        /* =========================
+           PAGE HEADER
+        ========================= */
+
+
+        .page-header {
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+
+            gap: 40px;
+
+            margin-bottom: 32px;
+        }
+
+
+        .header-left {
+            max-width: 760px;
+        }
+
+
+        .live-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            color: #635bff;
+
+            background: #efefff;
+
+            border: 1px solid #e2e0ff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.3px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .live-dot {
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #25cf92;
+
+            box-shadow:
+                0 0 0 5px rgba(37, 207, 146, 0.12);
+
+            animation:
+                pulseDot 1.5s infinite;
+        }
+
+
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                opacity: 1;
+
+                transform: scale(1);
+            }
+
+
+            50% {
+                opacity: 0.45;
+
+                transform: scale(0.75);
+            }
+
+        }
+
+
+        .page-title {
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-size: 45px;
+
+            line-height: 1.1;
+
+            letter-spacing: -1.8px;
+
+            color: #18213c;
+
+            margin-bottom: 14px;
+        }
+
+
+        .gradient-text {
+            background:
+                linear-gradient(
+                    90deg,
+                    #635bff,
+                    #00aeea,
+                    #ef5da8
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+        }
+
+
+        .page-description {
+            color: #778096;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            max-width: 700px;
+        }
+
+
+        .header-status {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            padding: 15px 19px;
+
+            background: white;
+
+            border: 1px solid #e8ecf5;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 10px 30px rgba(45, 56, 110, 0.07);
+        }
+
+
+        .header-status-icon {
+            width: 39px;
+
+            height: 39px;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #1eae7c;
+
+            background: #e9fbf5;
+        }
+
+
+        .header-status h4 {
+            color: #29324d;
+
+            font-size: 11px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .header-status p {
+            color: #1eae7c;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.8px;
+        }
+
+
+
+        /* =========================
+           MONITOR GRID
+        ========================= */
+
+
+        .monitor-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.6fr)
+                minmax(360px, 0.7fr);
+
+            gap: 27px;
+
+            align-items: start;
+        }
+
+
+
+        /* =========================
+           CAMERA
+        ========================= */
+
+
+        .camera-panel {
+            border-radius: 27px;
+
+            overflow: hidden;
+
+            background: #12192f;
+
+            box-shadow:
+                0 25px 55px rgba(32, 42, 91, 0.18);
+        }
+
+
+        .camera-header {
+            min-height: 69px;
+
+            padding: 0 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            background: #161f3a;
+        }
+
+
+        .camera-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .camera-title-icon {
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #61dcff;
+
+            background:
+                rgba(97, 220, 255, 0.10);
+        }
+
+
+        .camera-title h3 {
+            color: white;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .camera-title p {
+            color: #7885a8;
+
+            font-size: 9px;
+        }
+
+
+        .camera-live {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #62e2b5;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+        }
+
+
+        .camera-live span {
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #62e2b5;
+
+            box-shadow:
+                0 0 10px #62e2b5;
+
+            animation:
+                pulseDot 1.4s infinite;
+        }
+
+
+        .camera-feed {
+            position: relative;
+
+            min-height: 570px;
+
+            background: #080d1b;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+
+        .camera-feed img {
+            width: 100%;
+
+            height: auto;
+
+            min-height: 570px;
+
+            max-height: 680px;
+
+            display: block;
+
+            object-fit: contain;
+
+            background: #080d1b;
+        }
+
+
+        .camera-overlay-top {
+            position: absolute;
+
+            top: 22px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            z-index: 5;
+
+            padding: 9px 14px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(10, 16, 34, 0.70);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.10);
+
+            backdrop-filter: blur(8px);
+
+            color: #dce6ff;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            pointer-events: none;
+        }
+
+
+        .camera-footer {
+            padding: 17px 24px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            background: #161f3a;
+        }
+
+
+        .camera-tech {
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: #8490ae;
+
+            font-size: 9px;
+        }
+
+
+        .camera-tech i {
+            color: #6875ff;
+        }
+
+
+        .secure-stream {
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #62dfb3;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+
+
+        /* =========================
+           SIDE PANEL
+        ========================= */
+
+
+        .side-panel {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+
+
+        /* =========================
+           LIVE METRIC CARD
+        ========================= */
+
+
+        .metric-card {
+            background: white;
+
+            border: 1px solid #e8ecf5;
+
+            border-radius: 22px;
+
+            padding: 23px;
+
+            box-shadow:
+                0 13px 35px rgba(42, 52, 105, 0.07);
+        }
+
+
+        .card-header {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 21px;
+        }
+
+
+        .card-title-icon {
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #635bff;
+
+            background: #efefff;
+        }
+
+
+        .card-header h3 {
+            color: #29324d;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .card-header p {
+            color: #979eaf;
+
+            font-size: 8px;
+        }
+
+
+        .metric-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 11px;
+        }
+
+
+        .metric-box {
+            padding: 17px 13px;
+
+            border-radius: 14px;
+
+            text-align: center;
+        }
+
+
+        .metric-box:nth-child(1) {
+            background: #efefff;
+        }
+
+
+        .metric-box:nth-child(2) {
+            background: #fff0f7;
+        }
+
+
+        .metric-box:nth-child(3) {
+            background: #e9fbf6;
+        }
+
+
+        .metric-box:nth-child(4) {
+            background: #eaf8ff;
+        }
+
+
+        .metric-box:nth-child(5) {
+            background: #fff6e9;
+
+            grid-column: 1 / -1;
+        }
+
+
+        .metric-value {
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-size: 25px;
+
+            font-weight: 700;
+
+            margin-bottom: 6px;
+        }
+
+
+        .metric-box:nth-child(1) .metric-value {
+            color: #635bff;
+        }
+
+
+        .metric-box:nth-child(2) .metric-value {
+            color: #ee4f92;
+        }
+
+
+        .metric-box:nth-child(3) .metric-value {
+            color: #18a979;
+        }
+
+
+        .metric-box:nth-child(4) .metric-value {
+            color: #009fd6;
+        }
+
+
+        .metric-box:nth-child(5) .metric-value {
+            color: #e79522;
+        }
+
+
+        .metric-label {
+            color: #858da0;
+
+            font-size: 8px;
+
+            font-weight: 700;
+        }
+
+
+
+        /* =========================
+           PREDICTION CARD
+        ========================= */
+
+
+        .prediction-card {
+            border-radius: 22px;
+
+            padding: 24px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(239, 93, 168, 0.20),
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 10% 90%,
+                    rgba(0, 194, 255, 0.15),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    145deg,
+                    #151d3a,
+                    #29265b,
+                    #3b2263
+                );
+
+            box-shadow:
+                0 18px 40px rgba(35, 35, 90, 0.18);
+        }
+
+
+        .prediction-label {
+            color: #9ca8c8;
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.3px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .prediction-status {
+            font-family: 'Space Grotesk', sans-serif;
+
+            color: #62e2b5;
+
+            font-size: 31px;
+
+            font-weight: 700;
+
+            margin-bottom: 9px;
+        }
+
+
+        .prediction-reason {
+            color: #c4cee8;
+
+            font-size: 10px;
+
+            line-height: 1.6;
+        }
+
+
+
+        /* =========================
+           ALERT CARD
+        ========================= */
+
+
+        .alert-card {
+            padding: 20px;
+
+            border-radius: 18px;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 14px;
+
+            background: #e9fbf5;
+
+            border: 1px solid #c9f3e5;
+
+            transition: 0.3s;
+        }
+
+
+        .alert-card.fatigued {
+            background: #fff0f3;
+
+            border-color: #ffcbd7;
+        }
+
+
+        .alert-icon {
+            min-width: 41px;
+
+            height: 41px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #18a979;
+
+            background: #d8f7ec;
+        }
+
+
+        .alert-card.fatigued .alert-icon {
+            color: #e7436e;
+
+            background: #ffdce5;
+        }
+
+
+        .alert-card h3 {
+            color: #34405b;
+
+            font-size: 11px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .alert-card p {
+            color: #778096;
+
+            font-size: 9px;
+
+            line-height: 1.6;
+        }
+
+
+
+        /* =========================
+           ACTION
+        ========================= */
+
+
+        .action-section {
+            margin-top: 30px;
+
+            padding: 25px 28px;
+
+            border-radius: 21px;
+
+            background: white;
+
+            border: 1px solid #e8ecf5;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+
+            box-shadow:
+                0 13px 35px rgba(42, 52, 105, 0.06);
+        }
+
+
+        .action-info {
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+        }
+
+
+        .action-icon {
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #ef5d91;
+
+            background: #fff0f5;
+        }
+
+
+        .action-info h3 {
+            color: #303951;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .action-info p {
+            color: #9299aa;
+
+            font-size: 9px;
+        }
+
+
+        .stop-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            padding: 14px 24px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef5d91,
+                    #d94779
+                );
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 10px 22px rgba(239, 93, 145, 0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .stop-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 30px rgba(239, 93, 145, 0.35);
+        }
+
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+
+        footer {
+            margin-top: 60px;
+
+            padding: 35px 0;
+
+            border-top: 1px solid #e8ecf5;
+        }
+
+
+        .footer-content {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 25px;
+        }
+
+
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            color: #26304c;
+        }
+
+
+        .footer-logo span {
+            color: #635bff;
+        }
+
+
+        .footer-text {
+            color: #959cad;
+
+            font-size: 9px;
+        }
+
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+
+        @media (max-width: 1050px) {
+
+            .monitor-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+
+            .page-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .page-title {
+                font-size: 37px;
+            }
+
+
+            .action-section {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .stop-btn {
+                width: 100%;
+            }
+
+
+            .footer-content {
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .monitor-page {
+                padding-top: 110px;
+            }
+
+
+            .page-title {
+                font-size: 32px;
+            }
+
+
+            .camera-feed {
+                min-height: 350px;
+            }
+
+
+            .camera-feed img {
+                min-height: 350px;
+            }
+
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .metric-box:nth-child(5) {
+                grid-column: auto;
+            }
+
+
+            .stop-nav-btn span {
+                display: none;
+            }
+
+        }
+
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+
+    <nav class="navbar">
+
+
+        <div class="nav-container">
+
+
+            <a href="{{ url_for('dashboard') }}"
+               class="logo">
+
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <div class="logo-text">
+
+                    DriveGuard <span>AI</span>
+
+                </div>
+
+
+            </a>
+
+
+
+            <div class="nav-links">
+
+
+                <a href="{{ url_for('dashboard') }}">
+
+                    Home
+
+                </a>
+
+
+                <a href="{{ url_for('prediction') }}"
+                   class="active">
+
+                    Monitor
+
+                </a>
+
+
+                <a href="{{ url_for('analysis') }}">
+
+                    Analysis & Project
+
+                </a>
+
+
+            </div>
+
+
+
+            <a href="{{ url_for('dashboard') }}"
+               class="stop-nav-btn">
+
+
+                <i class="fa-solid fa-stop"></i>
+
+
+                <span>
+
+                    Stop Monitoring
+
+                </span>
+
+
+            </a>
+
+
+        </div>
+
+
+    </nav>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+
+    <main class="monitor-page">
+
+
+        <div class="container">
+
+
+
+            <!-- PAGE HEADER -->
+
+
+            <div class="page-header">
+
+
+                <div class="header-left">
+
+
+                    <div class="live-badge">
+
+
+                        <span class="live-dot"></span>
+
+
+                        LIVE AI MONITORING ACTIVE
+
+
+                    </div>
+
+
+
+                    <h1 class="page-title">
+
+
+                        Real-time driver
+
+
+                        <span class="gradient-text">
+
+                            fatigue intelligence.
+
+                        </span>
+
+
+                    </h1>
+
+
+
+                    <p class="page-description">
+
+
+                        DriveGuard AI continuously processes facial landmarks,
+
+                        eye behaviour and mouth movements to identify early signs
+
+                        of driver fatigue and activate immediate safety alerts.
+
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="header-status">
+
+
+                    <div class="header-status-icon">
+
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h4>
+
+                            Monitoring System
+
+                        </h4>
+
+
+                        <p>
+
+                            ONLINE & PROCESSING
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 MONITOR GRID
+            ========================== -->
+
+
+            <div class="monitor-grid">
+
+
+
+                <!-- CAMERA -->
+
+
+                <section class="camera-panel">
+
+
+                    <div class="camera-header">
+
+
+                        <div class="camera-title">
+
+
+                            <div class="camera-title-icon">
+
+
+                                <i class="fa-solid fa-video"></i>
+
+
+                            </div>
+
+
+                            <div>
+
+
+                                <h3>
+
+                                    Driver Vision Stream
+
+                                </h3>
+
+
+                                <p>
+
+                                    Real-time facial behaviour processing
+
+                                </p>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="camera-live">
+
+
+                            <span></span>
+
+
+                            LIVE FEED
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="camera-feed">
+
+
+                        <img
+
+                            src="{{ url_for('video_feed') }}"
+
+                            alt="Webcam Feed Disconnected"
+
+                        >
+
+
+
+                        <div class="camera-overlay-top">
+
+
+                            <i class="fa-solid fa-crosshairs"></i>
+
+
+                            AI FACIAL ANALYSIS ACTIVE
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="camera-footer">
+
+
+                        <div class="camera-tech">
+
+
+                            <i class="fa-solid fa-microchip"></i>
+
+
+                            MediaPipe + YOLO + Machine Learning
+
+
+                        </div>
+
+
+
+                        <div class="secure-stream">
+
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+
+                            AI PROCESSING ACTIVE
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- =========================
+                     RIGHT SIDE LIVE DATA
+                ========================== -->
+
+
+                <aside class="side-panel">
+
+
+
+                    <!-- LIVE METRICS -->
+
+
+                    <div class="metric-card">
+
+
+                        <div class="card-header">
+
+
+                            <div class="card-title-icon">
+
+
+                                <i class="fa-solid fa-chart-line"></i>
+
+
+                            </div>
+
+
+                            <div>
+
+
+                                <h3>
+
+                                    Live Behaviour Metrics
+
+                                </h3>
+
+
+                                <p>
+
+                                    Real-time fatigue measurements
+
+                                </p>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="metric-grid">
+
+
+
+                            <div class="metric-box">
+
+
+                                <div class="metric-value"
+                                     id="earValue">
+
+                                    0.00
+
+                                </div>
+
+
+                                <div class="metric-label">
+
+                                    EYE ASPECT RATIO
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <div class="metric-box">
+
+
+                                <div class="metric-value"
+                                     id="marValue">
+
+                                    0.00
+
+                                </div>
+
+
+                                <div class="metric-label">
+
+                                    MOUTH ASPECT RATIO
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <div class="metric-box">
+
+
+                                <div class="metric-value"
+                                     id="blinkValue">
+
+                                    0
+
+                                </div>
+
+
+                                <div class="metric-label">
+
+                                    BLINK COUNT
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <div class="metric-box">
+
+
+                                <div class="metric-value"
+                                     id="yawnValue">
+
+                                    0
+
+                                </div>
+
+
+                                <div class="metric-label">
+
+                                    YAWN COUNT
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <div class="metric-box">
+
+
+                                <div class="metric-value"
+                                     id="eyeClosedValue">
+
+                                    0.00s
+
+                                </div>
+
+
+                                <div class="metric-label">
+
+                                    EYE CLOSED DURATION
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- FATIGUE PREDICTION -->
+
+
+                    <div class="prediction-card">
+
+
+                        <div class="prediction-label">
+
+
+                            CURRENT FATIGUE PREDICTION
+
+
+                        </div>
+
+
+
+                        <div class="prediction-status"
+                             id="statusValue">
+
+
+                            ALERT
+
+
+                        </div>
+
+
+
+                        <div class="prediction-reason"
+                             id="reasonValue">
+
+
+                            Driver behaviour is normal.
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- LIVE ALERT -->
+
+
+                    <div class="alert-card"
+                         id="alertCard">
+
+
+                        <div class="alert-icon">
+
+
+                            <i class="fa-solid fa-shield-halved"
+                               id="alertIcon"></i>
+
+
+                        </div>
+
+
+
+                        <div>
+
+
+                            <h3 id="alertTitle">
+
+
+                                Driver Status Alert
+
+
+                            </h3>
+
+
+
+                            <p id="alertMessage">
+
+
+                                Driver alertness is within the normal range.
+
+
+                            </p>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </aside>
+
+
+            </div>
+
+
+
+            <!-- STOP MONITORING -->
+
+
+            <div class="action-section">
+
+
+                <div class="action-info">
+
+
+                    <div class="action-icon">
+
+
+                        <i class="fa-solid fa-video-slash"></i>
+
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            End Live Monitoring Session
+
+                        </h3>
+
+
+                        <p>
+
+                            Return to the DriveGuard AI home dashboard.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="stop-btn">
+
+
+                    <i class="fa-solid fa-stop"></i>
+
+
+                    Stop Stream & Return
+
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+
+        <footer>
+
+
+            <div class="container footer-content">
+
+
+                <div class="footer-logo">
+
+
+                    DriveGuard <span>AI</span>
+
+
+                </div>
+
+
+
+                <div class="footer-text">
+
+
+                    AI-Powered Driver Fatigue Detection & Monitoring System
+
+
+                </div>
+
+
+
+                <div class="footer-text">
+
+
+                    Real-Time Vision · Behaviour Analysis · Smart Safety Alerts
+
+
+                </div>
+
+
+            </div>
+
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         LIVE FATIGUE DATA
+    ========================== -->
+
+
+    <script>
+
+
+        function updateFatigueStatus() {
+
+
+            fetch("{{ url_for('fatigue_status') }}")
+
+
+                .then(response => {
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Unable to load fatigue status"
+                        );
+
+                    }
+
+
+                    return response.json();
+
+                })
+
+
+                .then(data => {
+
+
+                    document
+                        .getElementById("earValue")
+                        .innerText = Number(data.ear).toFixed(2);
+
+
+                    document
+                        .getElementById("marValue")
+                        .innerText = Number(data.mar).toFixed(2);
+
+
+                    document
+                        .getElementById("blinkValue")
+                        .innerText = data.blink_count;
+
+
+                    document
+                        .getElementById("yawnValue")
+                        .innerText = data.yawn_count;
+
+
+                    document
+                        .getElementById("eyeClosedValue")
+                        .innerText =
+                            Number(
+                                data.eye_closed_duration
+                            ).toFixed(2) + "s";
+
+
+                    document
+                        .getElementById("statusValue")
+                        .innerText = data.status;
+
+
+                    document
+                        .getElementById("reasonValue")
+                        .innerText = data.reason;
+
+
+                    document
+                        .getElementById("alertMessage")
+                        .innerText = data.alert_message;
+
+
+
+                    const statusElement =
+                        document.getElementById(
+                            "statusValue"
+                        );
+
+
+                    const alertCard =
+                        document.getElementById(
+                            "alertCard"
+                        );
+
+
+                    const alertIcon =
+                        document.getElementById(
+                            "alertIcon"
+                        );
+
+
+                    const alertTitle =
+                        document.getElementById(
+                            "alertTitle"
+                        );
+
+
+
+                    if (data.status === "FATIGUED") {
+
+
+                        statusElement.style.color =
+                            "#ff668f";
+
+
+                        alertCard.classList.add(
+                            "fatigued"
+                        );
+
+
+                        alertIcon.className =
+                            "fa-solid fa-triangle-exclamation";
+
+
+                        alertTitle.innerText =
+                            "Fatigue Alert Detected";
+
+
+                    }
+
+
+                    else {
+
+
+                        statusElement.style.color =
+                            "#62e2b5";
+
+
+                        alertCard.classList.remove(
+                            "fatigued"
+                        );
+
+
+                        alertIcon.className =
+                            "fa-solid fa-shield-halved";
+
+
+                        alertTitle.innerText =
+                            "Driver Status Alert";
+
+
+                    }
+
+
+                })
+
+
+                .catch(error => {
+
+
+                    console.log(
+                        "Fatigue status error:",
+                        error
+                    );
+
+
+                });
+
+
+        }
+
+
+        updateFatigueStatus();
+
+
+        setInterval(
+            updateFatigueStatus,
+            500
+        );
+
+
+    </script>
+
+
+</body>
+
+</html>

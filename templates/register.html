@@ -1,0 +1,2073 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | DriveGuard AI</title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+
+        /* =========================
+           GLOBAL
+        ========================= */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: 'Inter', sans-serif;
+
+            background: #f8faff;
+
+            color: #18213c;
+
+            overflow-x: hidden;
+
+        }
+
+
+        a {
+
+            text-decoration: none;
+
+        }
+
+
+
+        /* =========================
+           MAIN WRAPPER
+        ========================= */
+
+        .register-page {
+
+            min-height: 100vh;
+
+            display: grid;
+
+            grid-template-columns: 1.05fr 0.95fr;
+
+        }
+
+
+
+        /* =========================
+           LEFT AI SECTION
+        ========================= */
+
+        .visual-section {
+
+            position: relative;
+
+            min-height: 100vh;
+
+            padding: 55px 70px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+                    circle at 15% 15%,
+                    rgba(0, 225, 255, 0.18),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(255, 92, 167, 0.22),
+                    transparent 32%
+                ),
+
+                radial-gradient(
+                    circle at 70% 20%,
+                    rgba(141, 91, 255, 0.30),
+                    transparent 32%
+                ),
+
+                linear-gradient(
+                    145deg,
+                    #111936,
+                    #202557,
+                    #351f63
+                );
+
+        }
+
+
+
+        /* GRID BACKGROUND */
+
+        .visual-section::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 45px 45px;
+
+            pointer-events: none;
+
+        }
+
+
+
+        /* GLOW */
+
+        .visual-section::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+
+            height: 420px;
+
+            border-radius: 50%;
+
+            background: rgba(0, 210, 255, 0.08);
+
+            filter: blur(60px);
+
+            left: -180px;
+
+            bottom: -180px;
+
+        }
+
+
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo {
+
+            position: relative;
+
+            z-index: 5;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            width: fit-content;
+
+        }
+
+
+        .logo-icon {
+
+            width: 49px;
+
+            height: 49px;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: white;
+
+            font-size: 22px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #635bff,
+                    #00c2ff
+                );
+
+            box-shadow:
+
+                0 12px 30px
+                rgba(0, 194, 255, 0.25);
+
+        }
+
+
+        .logo-text {
+
+            color: white;
+
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-size: 23px;
+
+            font-weight: 700;
+
+        }
+
+
+        .logo-text span {
+
+            color: #63ddff;
+
+        }
+
+
+
+        /* =========================
+           LEFT CONTENT
+        ========================= */
+
+        .visual-content {
+
+            position: relative;
+
+            z-index: 5;
+
+            flex: 1;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            max-width: 650px;
+
+        }
+
+
+
+        .ai-badge {
+
+            width: fit-content;
+
+            padding: 9px 16px;
+
+            border-radius: 40px;
+
+            color: #69e7ff;
+
+            background:
+
+                rgba(0, 207, 255, 0.10);
+
+            border:
+
+                1px solid
+                rgba(82, 222, 255, 0.20);
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.7px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+
+        .ai-badge i {
+
+            margin-right: 8px;
+
+        }
+
+
+
+        .visual-content h1 {
+
+            color: white;
+
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-size: 57px;
+
+            line-height: 1.08;
+
+            letter-spacing: -2px;
+
+            margin-bottom: 24px;
+
+        }
+
+
+
+        .gradient-text {
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    #63e4ff,
+                    #9b7aff,
+                    #ff76b7
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+
+        }
+
+
+
+        .visual-description {
+
+            max-width: 580px;
+
+            color: #b4bdd9;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+
+            margin-bottom: 35px;
+
+        }
+
+
+
+        /* =========================
+           FEATURE CARDS
+        ========================= */
+
+        .feature-row {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 14px;
+
+        }
+
+
+        .mini-feature {
+
+            padding: 20px 16px;
+
+            border-radius: 18px;
+
+            background:
+
+                rgba(255, 255, 255, 0.065);
+
+            border:
+
+                1px solid
+                rgba(255, 255, 255, 0.09);
+
+            backdrop-filter: blur(10px);
+
+            transition: 0.3s;
+
+        }
+
+
+        .mini-feature:hover {
+
+            transform: translateY(-6px);
+
+            background:
+
+                rgba(255, 255, 255, 0.10);
+
+        }
+
+
+
+        .mini-icon {
+
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 16px;
+
+            margin-bottom: 14px;
+
+        }
+
+
+
+        .mini-feature:nth-child(1)
+        .mini-icon {
+
+            background:
+
+                rgba(83, 218, 255, 0.13);
+
+            color: #5be1ff;
+
+        }
+
+
+        .mini-feature:nth-child(2)
+        .mini-icon {
+
+            background:
+
+                rgba(115, 242, 188, 0.13);
+
+            color: #67e8b8;
+
+        }
+
+
+        .mini-feature:nth-child(3)
+        .mini-icon {
+
+            background:
+
+                rgba(255, 100, 174, 0.13);
+
+            color: #ff77b8;
+
+        }
+
+
+
+        .mini-feature h3 {
+
+            color: white;
+
+            font-size: 13px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+
+        .mini-feature p {
+
+            color: #8f9abb;
+
+            font-size: 10px;
+
+            line-height: 1.5;
+
+        }
+
+
+
+        /* =========================
+           FLOATING ELEMENTS
+        ========================= */
+
+        .floating-circle {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            border:
+
+                1px solid
+                rgba(255, 255, 255, 0.08);
+
+        }
+
+
+        .circle-one {
+
+            width: 230px;
+
+            height: 230px;
+
+            right: -90px;
+
+            top: 130px;
+
+            animation:
+
+                rotateCircle
+                16s linear infinite;
+
+        }
+
+
+        .circle-two {
+
+            width: 150px;
+
+            height: 150px;
+
+            right: -45px;
+
+            top: 170px;
+
+            border-color:
+
+                rgba(0, 218, 255, 0.12);
+
+            animation:
+
+                rotateCircle
+                10s linear infinite reverse;
+
+        }
+
+
+        .circle-one::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 12px;
+
+            height: 12px;
+
+            background: #5be1ff;
+
+            border-radius: 50%;
+
+            top: 25px;
+
+            left: 38px;
+
+            box-shadow:
+
+                0 0 20px #5be1ff;
+
+        }
+
+
+        .circle-two::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 9px;
+
+            height: 9px;
+
+            background: #ff70b6;
+
+            border-radius: 50%;
+
+            bottom: 12px;
+
+            right: 35px;
+
+            box-shadow:
+
+                0 0 18px #ff70b6;
+
+        }
+
+
+
+        @keyframes rotateCircle {
+
+            from {
+
+                transform: rotate(0deg);
+
+            }
+
+            to {
+
+                transform: rotate(360deg);
+
+            }
+
+        }
+
+
+
+        /* =========================
+           LEFT FOOTER
+        ========================= */
+
+        .visual-footer {
+
+            position: relative;
+
+            z-index: 5;
+
+            color: #707c9f;
+
+            font-size: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+        }
+
+
+
+        .visual-footer i {
+
+            color: #5ce2bb;
+
+        }
+
+
+
+        /* =========================
+           RIGHT FORM SECTION
+        ========================= */
+
+        .form-section {
+
+            min-height: 100vh;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 60px 70px;
+
+            background:
+
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(99, 91, 255, 0.11),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 15% 90%,
+                    rgba(0, 194, 255, 0.09),
+                    transparent 30%
+                ),
+
+                #f9faff;
+
+        }
+
+
+
+        .form-container {
+
+            width: 100%;
+
+            max-width: 470px;
+
+        }
+
+
+
+        /* =========================
+           HOME LINK
+        ========================= */
+
+        .home-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: #737c94;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 42px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .home-link:hover {
+
+            color: #635bff;
+
+            transform: translateX(-4px);
+
+        }
+
+
+
+        /* =========================
+           FORM HEADER
+        ========================= */
+
+        .form-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            color: #635bff;
+
+            background: #efefff;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+
+        .form-title {
+
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-size: 39px;
+
+            color: #19223e;
+
+            letter-spacing: -1.3px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+
+        .form-subtitle {
+
+            color: #81899d;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-bottom: 32px;
+
+        }
+
+
+
+        /* =========================
+           FLASH MESSAGE
+        ========================= */
+
+        .flash-message {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 14px 16px;
+
+            border-radius: 13px;
+
+            background: #fff1f5;
+
+            color: #d43b6c;
+
+            border: 1px solid #ffdbe7;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 22px;
+
+        }
+
+
+
+        .flash-message i {
+
+            color: #ef4d86;
+
+        }
+
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        .form-label {
+
+            display: block;
+
+            color: #37415e;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 9px;
+
+        }
+
+
+
+        .input-box {
+
+            position: relative;
+
+        }
+
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 17px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #a1a8ba;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+
+        }
+
+
+
+        .form-input {
+
+            width: 100%;
+
+            height: 55px;
+
+            padding:
+
+                0 48px
+                0 48px;
+
+            border-radius: 14px;
+
+            border: 1px solid #e1e5ef;
+
+            background: white;
+
+            color: #202943;
+
+            font-family: 'Inter', sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            outline: none;
+
+            transition: 0.3s;
+
+            box-shadow:
+
+                0 5px 15px
+                rgba(38, 48, 95, 0.035);
+
+        }
+
+
+
+        .form-input::placeholder {
+
+            color: #b2b8c8;
+
+        }
+
+
+
+        .form-input:focus {
+
+            border-color: #736bff;
+
+            box-shadow:
+
+                0 0 0 4px
+                rgba(99, 91, 255, 0.10);
+
+        }
+
+
+
+        .input-box:focus-within
+        .input-icon {
+
+            color: #635bff;
+
+        }
+
+
+
+        /* PASSWORD EYE */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 17px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #a0a7b8;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .password-toggle:hover {
+
+            color: #635bff;
+
+        }
+
+
+
+        /* =========================
+           PASSWORD STRENGTH
+        ========================= */
+
+        .password-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #939aab;
+
+            font-size: 10px;
+
+            margin-top: 8px;
+
+        }
+
+
+
+        .password-info i {
+
+            color: #6eddb8;
+
+        }
+
+
+
+        /* =========================
+           ERROR TEXT
+        ========================= */
+
+        .error-text {
+
+            display: none;
+
+            color: #e84375;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            margin-top: 8px;
+
+        }
+
+
+
+        /* =========================
+           REGISTER BUTTON
+        ========================= */
+
+        .register-button {
+
+            width: 100%;
+
+            height: 57px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            margin-top: 10px;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-family: 'Inter', sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 11px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #635bff,
+                    #8459f3,
+                    #b04ed8
+                );
+
+            box-shadow:
+
+                0 15px 30px
+                rgba(99, 91, 255, 0.28);
+
+            transition: 0.35s;
+
+        }
+
+
+
+        .register-button:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+
+                0 20px 40px
+                rgba(99, 91, 255, 0.37);
+
+        }
+
+
+
+        .register-button i {
+
+            transition: 0.3s;
+
+        }
+
+
+
+        .register-button:hover i {
+
+            transform: translateX(5px);
+
+        }
+
+
+
+        /* =========================
+           LOGIN LINK
+        ========================= */
+
+        .login-text {
+
+            text-align: center;
+
+            color: #858da1;
+
+            font-size: 13px;
+
+            margin-top: 27px;
+
+        }
+
+
+
+        .login-text a {
+
+            color: #635bff;
+
+            font-weight: 700;
+
+            margin-left: 4px;
+
+        }
+
+
+
+        .login-text a:hover {
+
+            color: #9b4fd8;
+
+        }
+
+
+
+        /* =========================
+           SECURITY
+        ========================= */
+
+        .security-row {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 20px;
+
+            margin-top: 35px;
+
+            padding-top: 25px;
+
+            border-top: 1px solid #edf0f5;
+
+        }
+
+
+
+        .security-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #9ba2b3;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+        }
+
+
+
+        .security-item:nth-child(1) i {
+
+            color: #4cd5a5;
+
+        }
+
+
+
+        .security-item:nth-child(2) i {
+
+            color: #6b78ff;
+
+        }
+
+
+
+        .security-item:nth-child(3) i {
+
+            color: #ef65a1;
+
+        }
+
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1050px) {
+
+            .register-page {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .visual-section {
+
+                min-height: auto;
+
+                padding: 50px;
+
+            }
+
+
+            .visual-content {
+
+                padding: 80px 0;
+
+            }
+
+
+            .visual-content h1 {
+
+                font-size: 48px;
+
+            }
+
+
+            .form-section {
+
+                min-height: auto;
+
+                padding: 80px 30px;
+
+            }
+
+        }
+
+
+
+        @media (max-width: 650px) {
+
+            .visual-section {
+
+                padding: 35px 25px;
+
+            }
+
+
+            .visual-content {
+
+                padding: 60px 0;
+
+            }
+
+
+            .visual-content h1 {
+
+                font-size: 39px;
+
+                letter-spacing: -1px;
+
+            }
+
+
+            .feature-row {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .form-section {
+
+                padding: 55px 22px;
+
+            }
+
+
+            .form-title {
+
+                font-size: 33px;
+
+            }
+
+
+            .security-row {
+
+                gap: 12px;
+
+                flex-wrap: wrap;
+
+            }
+
+        }
+
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+    <main class="register-page">
+
+
+        <!-- =========================
+             LEFT VISUAL
+        ========================== -->
+
+        <section class="visual-section">
+
+
+            <div class="floating-circle circle-one"></div>
+
+            <div class="floating-circle circle-two"></div>
+
+
+
+            <!-- LOGO -->
+
+            <a href="{{ url_for('dashboard') }}"
+               class="logo">
+
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <div class="logo-text">
+
+                    DriveGuard <span>AI</span>
+
+                </div>
+
+
+            </a>
+
+
+
+            <!-- CONTENT -->
+
+            <div class="visual-content">
+
+
+                <div class="ai-badge">
+
+                    <i class="fa-solid fa-sparkles"></i>
+
+                    INTELLIGENT DRIVER SAFETY
+
+                </div>
+
+
+
+                <h1>
+
+                    Join the future of
+
+                    <span class="gradient-text">
+
+                        intelligent road safety.
+
+                    </span>
+
+                </h1>
+
+
+
+                <p class="visual-description">
+
+                    Create your DriveGuard AI account and access an intelligent
+
+                    fatigue monitoring system designed to analyse driver behaviour,
+
+                    identify early fatigue indicators and activate immediate alerts.
+
+                </p>
+
+
+
+                <div class="feature-row">
+
+
+                    <div class="mini-feature">
+
+
+                        <div class="mini-icon">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </div>
+
+
+                        <h3>Vision Monitoring</h3>
+
+
+                        <p>
+
+                            Real-time eye and facial behaviour analysis.
+
+                        </p>
+
+
+                    </div>
+
+
+
+                    <div class="mini-feature">
+
+
+                        <div class="mini-icon">
+
+                            <i class="fa-solid fa-brain"></i>
+
+                        </div>
+
+
+                        <h3>AI Prediction</h3>
+
+
+                        <p>
+
+                            Intelligent multi-feature fatigue classification.
+
+                        </p>
+
+
+                    </div>
+
+
+
+                    <div class="mini-feature">
+
+
+                        <div class="mini-icon">
+
+                            <i class="fa-solid fa-bell"></i>
+
+                        </div>
+
+
+                        <h3>Instant Alerts</h3>
+
+
+                        <p>
+
+                            Immediate warning when fatigue behaviour is detected.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="visual-footer">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                AI-powered fatigue monitoring for safer journeys
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             RIGHT FORM
+        ========================== -->
+
+        <section class="form-section">
+
+
+            <div class="form-container">
+
+
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="home-link">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Home
+
+                </a>
+
+
+
+                <div class="form-badge">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    CREATE ACCOUNT
+
+                </div>
+
+
+
+                <h2 class="form-title">
+
+                    Start your
+
+                    <span class="gradient-text">
+
+                        safer journey.
+
+                    </span>
+
+                </h2>
+
+
+
+                <p class="form-subtitle">
+
+                    Register your account to access the real-time AI driver
+
+                    fatigue monitoring pipeline.
+
+                </p>
+
+
+
+                <!-- FLASH MESSAGES -->
+
+                {% with messages = get_flashed_messages() %}
+
+                    {% if messages %}
+
+                        {% for msg in messages %}
+
+                            <div class="flash-message">
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+
+                                {{ msg }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+
+                <!-- REGISTER FORM -->
+
+                <form method="POST"
+                      id="registerForm">
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+
+                        <label for="email"
+                               class="form-label">
+
+                            Email Address
+
+                        </label>
+
+
+                        <div class="input-box">
+
+
+                            <i class="fa-solid fa-envelope input-icon"></i>
+
+
+                            <input
+
+                                type="email"
+
+                                id="email"
+
+                                name="email"
+
+                                class="form-input"
+
+                                placeholder="Enter your email address"
+
+                                autocomplete="email"
+
+                                required
+
+                            >
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+
+                        <label for="password"
+                               class="form-label">
+
+                            Password
+
+                        </label>
+
+
+                        <div class="input-box">
+
+
+                            <i class="fa-solid fa-lock input-icon"></i>
+
+
+                            <input
+
+                                type="password"
+
+                                id="password"
+
+                                name="password"
+
+                                class="form-input"
+
+                                placeholder="Create a secure password"
+
+                                autocomplete="new-password"
+
+                                minlength="6"
+
+                                required
+
+                            >
+
+
+                            <i
+
+                                class="fa-solid fa-eye password-toggle"
+
+                                onclick="togglePassword('password', this)"
+
+                            ></i>
+
+
+                        </div>
+
+
+
+                        <div class="password-info">
+
+                            <i class="fa-solid fa-shield-check"></i>
+
+                            Use at least 6 characters for your password
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+
+                        <label for="confirmPassword"
+                               class="form-label">
+
+                            Confirm Password
+
+                        </label>
+
+
+                        <div class="input-box">
+
+
+                            <i class="fa-solid fa-key input-icon"></i>
+
+
+                            <input
+
+                                type="password"
+
+                                id="confirmPassword"
+
+                                class="form-input"
+
+                                placeholder="Re-enter your password"
+
+                                autocomplete="new-password"
+
+                                minlength="6"
+
+                                required
+
+                            >
+
+
+                            <i
+
+                                class="fa-solid fa-eye password-toggle"
+
+                                onclick="togglePassword('confirmPassword', this)"
+
+                            ></i>
+
+
+                        </div>
+
+
+
+                        <div
+
+                            class="error-text"
+
+                            id="passwordError"
+
+                        >
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            Passwords do not match.
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- BUTTON -->
+
+                    <button
+
+                        type="submit"
+
+                        class="register-button"
+
+                    >
+
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+
+                        Create My Account
+
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+
+                    </button>
+
+
+                </form>
+
+
+
+                <!-- LOGIN -->
+
+                <div class="login-text">
+
+                    Already have a DriveGuard account?
+
+
+                    <a href="{{ url_for('login') }}">
+
+                        Sign in
+
+                    </a>
+
+
+                </div>
+
+
+
+                <!-- SECURITY -->
+
+                <div class="security-row">
+
+
+                    <div class="security-item">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        Secure Access
+
+                    </div>
+
+
+                    <div class="security-item">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                        AI Powered
+
+                    </div>
+
+
+                    <div class="security-item">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Safety First
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+
+        /* SHOW / HIDE PASSWORD */
+
+        function togglePassword(inputId, icon) {
+
+
+            const input = document.getElementById(inputId);
+
+
+            if (input.type === "password") {
+
+
+                input.type = "text";
+
+
+                icon.classList.remove("fa-eye");
+
+
+                icon.classList.add("fa-eye-slash");
+
+
+            }
+
+
+            else {
+
+
+                input.type = "password";
+
+
+                icon.classList.remove("fa-eye-slash");
+
+
+                icon.classList.add("fa-eye");
+
+
+            }
+
+
+        }
+
+
+
+        /* PASSWORD MATCH VALIDATION */
+
+        const registerForm =
+            document.getElementById("registerForm");
+
+
+        const password =
+            document.getElementById("password");
+
+
+        const confirmPassword =
+            document.getElementById("confirmPassword");
+
+
+        const passwordError =
+            document.getElementById("passwordError");
+
+
+
+        registerForm.addEventListener(
+            "submit",
+
+            function(event) {
+
+
+                if (
+                    password.value !==
+                    confirmPassword.value
+                ) {
+
+
+                    event.preventDefault();
+
+
+                    passwordError.style.display = "block";
+
+
+                    confirmPassword.style.borderColor =
+                        "#e84375";
+
+
+                    confirmPassword.style.boxShadow =
+                        "0 0 0 4px rgba(232, 67, 117, 0.10)";
+
+
+                }
+
+
+                else {
+
+
+                    passwordError.style.display = "none";
+
+
+                    confirmPassword.style.borderColor =
+                        "#5dd8ad";
+
+
+                }
+
+
+            }
+
+        );
+
+
+
+        confirmPassword.addEventListener(
+            "input",
+
+            function() {
+
+
+                if (
+                    confirmPassword.value ===
+                    password.value
+                ) {
+
+
+                    passwordError.style.display =
+                        "none";
+
+
+                    confirmPassword.style.borderColor =
+                        "#5dd8ad";
+
+
+                    confirmPassword.style.boxShadow =
+                        "0 0 0 4px rgba(93, 216, 173, 0.08)";
+
+
+                }
+
+
+                else {
+
+
+                    confirmPassword.style.borderColor =
+                        "#e1e5ef";
+
+
+                    confirmPassword.style.boxShadow =
+                        "none";
+
+
+                }
+
+
+            }
+
+        );
+
+
+    </script>
+
+
+</body>
+
+</html>

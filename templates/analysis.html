@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis & Project Insights | DriveGuard AI</title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+
+        /* =========================
+           GLOBAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8faff;
+            color: #18213c;
+            overflow-x: hidden;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            width: 100%;
+            height: 82px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e8ecf7;
+            box-shadow: 0 5px 25px rgba(40, 55, 110, 0.06);
+        }
+
+
+        .nav-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #635bff, #00c2ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 10px 25px rgba(99, 91, 255, 0.28);
+        }
+
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #17203c;
+        }
+
+
+        .logo-text span {
+            color: #635bff;
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+
+        .nav-links a {
+            color: #58617a;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            position: relative;
+        }
+
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #635bff;
+        }
+
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #635bff, #00c2ff);
+            left: 0;
+            bottom: -8px;
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+
+        .monitor-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 22px;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #635bff, #8459f3);
+            box-shadow: 0 9px 20px rgba(99, 91, 255, 0.25);
+            transition: 0.3s;
+        }
+
+
+        .monitor-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(99, 91, 255, 0.35);
+        }
+
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            padding: 155px 0 95px;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(99, 91, 255, 0.17),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 25%,
+                    rgba(0, 194, 255, 0.15),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 70% 90%,
+                    rgba(255, 92, 167, 0.12),
+                    transparent 30%
+                ),
+
+                #f8faff;
+        }
+
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 16px;
+            border-radius: 50px;
+            background: white;
+            color: #635bff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            border: 1px solid #e7e5ff;
+            box-shadow: 0 8px 25px rgba(99, 91, 255, 0.10);
+            margin-bottom: 24px;
+        }
+
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 59px;
+            line-height: 1.08;
+            letter-spacing: -2.2px;
+            color: #18213c;
+            margin-bottom: 24px;
+        }
+
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #635bff,
+                #00aeea,
+                #ef5da8
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+
+        .hero-description {
+            color: #6f7890;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+
+
+        /* HERO METRIC VISUAL */
+
+        .hero-insight-card {
+            background: rgba(255, 255, 255, 0.90);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 28px;
+            box-shadow: 0 30px 65px rgba(49, 58, 120, 0.15);
+            backdrop-filter: blur(18px);
+        }
+
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+
+        .insight-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .insight-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: linear-gradient(135deg, #635bff, #00c2ff);
+        }
+
+
+        .insight-title h3 {
+            font-size: 15px;
+            color: #222c49;
+        }
+
+
+        .insight-title p {
+            font-size: 10px;
+            color: #9299aa;
+            margin-top: 4px;
+        }
+
+
+        .analysis-status {
+            padding: 7px 11px;
+            border-radius: 30px;
+            color: #15976c;
+            background: #e8fbf4;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+
+        .hero-metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+
+        .hero-metric {
+            padding: 22px;
+            border-radius: 18px;
+        }
+
+
+        .hero-metric:nth-child(1) {
+            background: #efefff;
+        }
+
+
+        .hero-metric:nth-child(2) {
+            background: #e9fbf6;
+        }
+
+
+        .hero-metric:nth-child(3) {
+            background: #fff0f7;
+        }
+
+
+        .hero-metric:nth-child(4) {
+            background: #eaf8ff;
+        }
+
+
+        .hero-metric i {
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+
+        .hero-metric:nth-child(1) i,
+        .hero-metric:nth-child(1) h3 {
+            color: #635bff;
+        }
+
+
+        .hero-metric:nth-child(2) i,
+        .hero-metric:nth-child(2) h3 {
+            color: #18a979;
+        }
+
+
+        .hero-metric:nth-child(3) i,
+        .hero-metric:nth-child(3) h3 {
+            color: #ee4f92;
+        }
+
+
+        .hero-metric:nth-child(4) i,
+        .hero-metric:nth-child(4) h3 {
+            color: #009fd6;
+        }
+
+
+        .hero-metric h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+
+        .hero-metric p {
+            color: #7f879a;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+
+
+        /* =========================
+           SECTION COMMON
+        ========================= */
+
+        .section {
+            padding: 100px 0;
+        }
+
+
+        .section-tag {
+            color: #635bff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #18213c;
+            font-size: 43px;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+
+        .section-description {
+            color: #778096;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 760px;
+        }
+
+/* =========================
+   FEATURES SECTION
+========================= */
+
+.features {
+    padding: 100px 0;
+    background:
+        radial-gradient(
+            circle at 8% 20%,
+            rgba(99, 91, 255, 0.08),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 92% 80%,
+            rgba(0, 194, 255, 0.08),
+            transparent 28%
+        ),
+        #f8faff;
+}
+
+
+.features .section-tag,
+.features .section-title,
+.features .section-description {
+    text-align: center;
+}
+
+
+.features .section-description {
+    margin: 0 auto;
+}
+
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 55px;
+}
+
+
+.feature-card {
+    background: white;
+    border: 1px solid #e9edf6;
+    border-radius: 23px;
+    padding: 31px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.35s;
+    box-shadow: 0 12px 35px rgba(42, 52, 105, 0.05);
+}
+
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    opacity: 0;
+    transition: 0.35s;
+}
+
+
+.feature-card:nth-child(1)::before {
+    background: linear-gradient(90deg, #635bff, #817aff);
+}
+
+
+.feature-card:nth-child(2)::before {
+    background: linear-gradient(90deg, #00aeea, #58d8ff);
+}
+
+
+.feature-card:nth-child(3)::before {
+    background: linear-gradient(90deg, #ef5da8, #ff8cc6);
+}
+
+
+.feature-card:nth-child(4)::before {
+    background: linear-gradient(90deg, #8b5cf6, #c084fc);
+}
+
+
+.feature-card:nth-child(5)::before {
+    background: linear-gradient(90deg, #17b890, #62dfb3);
+}
+
+
+.feature-card:nth-child(6)::before {
+    background: linear-gradient(90deg, #ff9f43, #ffc66d);
+}
+
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 50px rgba(42, 52, 105, 0.11);
+}
+
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+
+.feature-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 23px;
+}
+
+
+.feature-card:nth-child(1) .feature-icon {
+    color: #635bff;
+    background: #efefff;
+}
+
+
+.feature-card:nth-child(2) .feature-icon {
+    color: #009fd6;
+    background: #eaf8ff;
+}
+
+
+.feature-card:nth-child(3) .feature-icon {
+    color: #ee4f92;
+    background: #fff0f7;
+}
+
+
+.feature-card:nth-child(4) .feature-icon {
+    color: #8b5cf6;
+    background: #f4efff;
+}
+
+
+.feature-card:nth-child(5) .feature-icon {
+    color: #18a979;
+    background: #e9fbf6;
+}
+
+
+.feature-card:nth-child(6) .feature-icon {
+    color: #e89021;
+    background: #fff6e8;
+}
+
+
+.feature-card h3 {
+    color: #27314d;
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+
+.feature-card p {
+    color: #7b8499;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+        /* =========================
+           ABOUT PROJECT
+        ========================= */
+
+        .about-section {
+            background: white;
+        }
+
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+
+        .about-visual {
+            position: relative;
+            min-height: 470px;
+            border-radius: 32px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(0, 217, 255, 0.20),
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(255, 92, 167, 0.22),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    145deg,
+                    #111936,
+                    #24265b,
+                    #3c2264
+                );
+        }
+
+
+        .about-visual::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.03) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.03) 1px,
+                    transparent 1px
+                );
+
+            background-size: 38px 38px;
+        }
+
+
+        .ai-circle {
+            width: 235px;
+            height: 235px;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(95, 224, 255, 0.20);
+        }
+
+
+        .ai-circle::before {
+            content: "";
+            position: absolute;
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            border: 1px dashed rgba(166, 113, 255, 0.40);
+            animation: rotate 12s linear infinite;
+        }
+
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        .ai-core {
+            width: 120px;
+            height: 120px;
+            border-radius: 35px;
+            color: white;
+            font-size: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #635bff,
+                    #00bfe8,
+                    #ef5da8
+                );
+
+            box-shadow: 0 0 55px rgba(90, 164, 255, 0.35);
+            position: relative;
+            z-index: 5;
+        }
+
+
+        .floating-tag {
+            position: absolute;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+
+        .tag-eye {
+            top: 80px;
+            left: 45px;
+            color: #63e4ff;
+        }
+
+
+        .tag-yawn {
+            right: 40px;
+            top: 150px;
+            color: #ff79b9;
+        }
+
+
+        .tag-alert {
+            left: 70px;
+            bottom: 70px;
+            color: #62e4b8;
+        }
+
+
+        .about-text p {
+            color: #747d94;
+            font-size: 15px;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+
+
+        .about-text strong {
+            color: #635bff;
+        }
+
+
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+
+        .technology-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 14px;
+            background: #f8f9ff;
+            border: 1px solid #eceef7;
+        }
+
+
+        .technology-item i {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #635bff;
+            background: #ededff;
+        }
+
+
+        .technology-item span {
+            color: #4f5870;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+
+        /* =========================
+           THRESHOLDS
+        ========================= */
+
+        .threshold-section {
+            background: #f8faff;
+        }
+
+
+        .center-heading {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 55px;
+        }
+
+
+        .center-heading .section-description {
+            margin: auto;
+        }
+
+
+        .threshold-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+
+        .threshold-card {
+            background: white;
+            border-radius: 22px;
+            padding: 28px;
+            border: 1px solid #eceff7;
+            transition: 0.35s;
+        }
+
+
+        .threshold-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 40px rgba(49, 59, 110, 0.10);
+        }
+
+
+        .threshold-icon {
+            width: 53px;
+            height: 53px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+
+        .threshold-card:nth-child(1) .threshold-icon {
+            color: #635bff;
+            background: #efefff;
+        }
+
+
+        .threshold-card:nth-child(2) .threshold-icon {
+            color: #ee4f92;
+            background: #fff0f7;
+        }
+
+
+        .threshold-card:nth-child(3) .threshold-icon {
+            color: #18a979;
+            background: #e9fbf6;
+        }
+
+
+        .threshold-card:nth-child(4) .threshold-icon {
+            color: #009fd6;
+            background: #eaf8ff;
+        }
+
+
+        .threshold-card h3 {
+            color: #252f4c;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+
+        .threshold-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 29px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+
+        .threshold-card:nth-child(1) .threshold-value {
+            color: #635bff;
+        }
+
+
+        .threshold-card:nth-child(2) .threshold-value {
+            color: #ee4f92;
+        }
+
+
+        .threshold-card:nth-child(3) .threshold-value {
+            color: #18a979;
+        }
+
+
+        .threshold-card:nth-child(4) .threshold-value {
+            color: #009fd6;
+        }
+
+
+        .threshold-card p {
+            color: #7c8498;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+
+
+        /* =========================
+           MODEL ANALYSIS
+        ========================= */
+
+        .analysis-section {
+            background: white;
+        }
+
+
+        .analysis-heading {
+            margin-bottom: 55px;
+        }
+
+
+        .chart-card {
+            background: #ffffff;
+            border-radius: 28px;
+            border: 1px solid #e9edf6;
+            box-shadow: 0 15px 40px rgba(42, 52, 105, 0.07);
+            margin-bottom: 40px;
+            overflow: hidden;
+            transition: 0.35s;
+        }
+
+
+        .chart-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 55px rgba(42, 52, 105, 0.12);
+        }
+
+
+        .chart-content {
+            padding: 30px 35px 25px;
+        }
+
+
+        .chart-number {
+            color: #635bff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+            margin-bottom: 10px;
+        }
+
+
+        .chart-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #222c49;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+
+        .chart-content p {
+            color: #778096;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 950px;
+        }
+
+
+        .chart-image {
+            padding: 0 25px 25px;
+        }
+
+
+        .chart-image img {
+            width: 100%;
+            display: block;
+            border-radius: 17px;
+            border: 1px solid #edf0f6;
+        }
+
+
+
+        /* TWO COLUMN CHARTS */
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+
+        .chart-grid .chart-card {
+            margin-bottom: 0;
+        }
+
+
+        .chart-grid .chart-content h3 {
+            font-size: 20px;
+        }
+
+
+
+        /* =========================
+           RESULT SUMMARY
+        ========================= */
+
+        .result-section {
+            padding: 100px 0;
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(99, 91, 255, 0.13),
+                    transparent 25%
+                ),
+
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(255, 92, 167, 0.11),
+                    transparent 25%
+                ),
+
+                #151d38;
+        }
+
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+
+        .result-section .section-tag {
+            color: #62e4ba;
+        }
+
+
+        .result-section .section-title {
+            color: white;
+        }
+
+
+        .result-section .section-description {
+            color: #aeb8d3;
+        }
+
+
+        .result-points {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 28px;
+        }
+
+
+        .result-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            color: #dbe2f7;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        .result-point i {
+            min-width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: rgba(92, 228, 186, 0.13);
+            color: #5ce4ba;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .result-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+
+        .result-card {
+            padding: 28px;
+            border-radius: 21px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(10px);
+        }
+
+
+        .result-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+
+        .result-card:nth-child(1) h3 {
+            color: #69dcff;
+        }
+
+
+        .result-card:nth-child(2) h3 {
+            color: #64e5bb;
+        }
+
+
+        .result-card:nth-child(3) h3 {
+            color: #ff82ba;
+        }
+
+
+        .result-card:nth-child(4) h3 {
+            color: #c497ff;
+        }
+
+
+        .result-card p {
+            color: #aeb8d3;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .cta-section {
+            padding: 95px 0;
+            background: #f8faff;
+        }
+
+
+        .cta-box {
+            padding: 65px 40px;
+            border-radius: 35px;
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle at 10% 30%,
+                    rgba(255,255,255,0.18),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #635bff,
+                    #7f5bef,
+                    #c94fcf
+                );
+
+            box-shadow: 0 30px 60px rgba(99, 91, 255, 0.25);
+        }
+
+
+        .cta-box h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: white;
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+
+        .cta-box p {
+            color: rgba(255,255,255,0.80);
+            max-width: 650px;
+            margin: 0 auto 28px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 27px;
+            border-radius: 14px;
+            background: white;
+            color: #635bff;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+
+        .cta-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(25, 20, 80, 0.25);
+        }
+
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #11182e;
+            padding: 45px 0;
+        }
+
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+
+        .footer-logo {
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+
+        .footer-logo span {
+            color: #7b73ff;
+        }
+
+
+        .footer-text {
+            color: #7e88a4;
+            font-size: 11px;
+        }
+
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1050px) {
+
+            .hero-container,
+            .about-grid,
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+
+            .threshold-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+
+            .section-title {
+                font-size: 35px;
+            }
+
+
+            .technology-grid,
+            .threshold-grid,
+            .result-cards {
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .hero {
+                padding-top: 130px;
+            }
+
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+
+            .hero-metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .about-visual {
+                min-height: 390px;
+            }
+
+
+            .chart-content {
+                padding: 25px 22px;
+            }
+
+
+            .chart-image {
+                padding: 0 12px 15px;
+            }
+
+
+            .cta-box {
+                padding: 50px 23px;
+            }
+
+
+            .cta-box h2 {
+                font-size: 32px;
+            }
+
+        }
+
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+
+        <div class="nav-container">
+
+
+            <a href="{{ url_for('dashboard') }}"
+               class="logo">
+
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <div class="logo-text">
+
+                    DriveGuard <span>AI</span>
+
+                </div>
+
+
+            </a>
+
+
+
+            <div class="nav-links">
+
+
+                <a href="{{ url_for('dashboard') }}">
+
+                    Home
+
+                </a>
+
+
+                <a href="{{ url_for('prediction') }}">
+
+                    Monitor
+
+                </a>
+
+
+                <a href="{{ url_for('analysis') }}"
+                   class="active">
+
+                    Analysis & Project
+
+                </a>
+
+
+            </div>
+
+
+
+            <a href="{{ url_for('prediction') }}"
+               class="monitor-btn">
+
+
+                <i class="fa-solid fa-video"></i>
+
+
+                Live Monitor
+
+
+            </a>
+
+
+        </div>
+
+
+    </nav>
+
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero">
+
+
+        <div class="container hero-container">
+
+
+            <div>
+
+
+                <div class="hero-badge">
+
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+
+                    AI MODEL ANALYTICS & PROJECT INSIGHTS
+
+
+                </div>
+
+
+
+                <h1>
+
+
+                    Understanding the
+
+
+                    <span class="gradient-text">
+
+                        intelligence behind safety.
+
+                    </span>
+
+
+                </h1>
+
+
+
+                <p class="hero-description">
+
+
+                    Explore the architecture, behavioural indicators and machine
+
+                    learning performance behind DriveGuard AI. The system combines
+
+                    computer vision, facial landmark analysis and intelligent
+
+                    fatigue classification to support real-time driver monitoring.
+
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="hero-insight-card">
+
+
+                <div class="insight-header">
+
+
+                    <div class="insight-title">
+
+
+                        <div class="insight-icon">
+
+                            <i class="fa-solid fa-chart-pie"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>Model Insight Overview</h3>
+
+                            <p>Fatigue classification analytics</p>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="analysis-status">
+
+                        ANALYSIS READY
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="hero-metric-grid">
+
+
+                    <div class="hero-metric">
+
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+
+                        <h3>99.75%</h3>
+
+
+                        <p>MODEL ACCURACY</p>
+
+
+                    </div>
+
+
+
+                    <div class="hero-metric">
+
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+
+                        <h3>100%</h3>
+
+
+                        <p>PRECISION</p>
+
+
+                    </div>
+
+
+
+                    <div class="hero-metric">
+
+
+                        <i class="fa-solid fa-wave-square"></i>
+
+
+                        <h3>99.51%</h3>
+
+
+                        <p>RECALL SCORE</p>
+
+
+                    </div>
+
+
+
+                    <div class="hero-metric">
+
+
+                        <i class="fa-solid fa-brain"></i>
+
+
+                        <h3>0.999+</h3>
+
+
+                        <p>AUC PERFORMANCE</p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         ABOUT PROJECT
+    ========================== -->
+
+    <section class="section about-section"
+             id="about">
+
+
+        <div class="container about-grid">
+
+
+            <div class="about-visual">
+
+
+                <div class="floating-tag tag-eye">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    EAR Analysis
+
+                </div>
+
+
+                <div class="floating-tag tag-yawn">
+
+                    <i class="fa-solid fa-face-tired"></i>
+
+                    Yawn Detection
+
+                </div>
+
+
+                <div class="floating-tag tag-alert">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    Smart Alert
+
+                </div>
+
+
+
+                <div class="ai-circle">
+
+
+                    <div class="ai-core">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="about-text">
+
+
+                <div class="section-tag">
+
+                    About The Project
+
+                </div>
+
+
+                <h2 class="section-title">
+
+
+                    AI-powered driver
+
+
+                    <span class="gradient-text">
+
+                        fatigue detection.
+
+                    </span>
+
+
+                </h2>
+
+
+
+                <p>
+
+                    <strong>DriveGuard AI</strong> is an intelligent driver fatigue
+
+                    monitoring system designed to identify behavioural signs of
+
+                    tiredness using real-time computer vision and machine learning.
+
+                    The system continuously analyses the driver's facial behaviour
+
+                    through a live camera stream.
+
+                </p>
+
+
+
+                <p>
+
+                    Facial landmarks are processed to calculate the
+
+                    <strong>Eye Aspect Ratio (EAR)</strong> and
+
+                    <strong>Mouth Aspect Ratio (MAR)</strong>. The system also
+
+                    monitors blink frequency, eye closure duration and yawning
+
+                    behaviour to create a multi-feature representation of driver
+
+                    alertness.
+
+                </p>
+
+
+
+                <p>
+
+                    The collected fatigue indicators are evaluated using machine
+
+                    learning classification. Random Forest and XGBoost models are
+
+                    analysed to understand model performance and important fatigue
+
+                    features. When fatigue is identified, the system activates an
+
+                    immediate audio alert to warn the driver.
+
+                </p>
+
+
+
+                <div class="technology-grid">
+
+
+                    <div class="technology-item">
+
+                        <i class="fa-solid fa-camera"></i>
+
+                        <span>OpenCV Vision</span>
+
+                    </div>
+
+
+                    <div class="technology-item">
+
+                        <i class="fa-solid fa-face-viewfinder"></i>
+
+                        <span>MediaPipe Landmarks</span>
+
+                    </div>
+
+
+                    <div class="technology-item">
+
+                        <i class="fa-solid fa-person-rays"></i>
+
+                        <span>YOLO Detection</span>
+
+                    </div>
+
+
+                    <div class="technology-item">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                        <span>Machine Learning</span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         FEATURES SECTION
+    ========================== -->
+
+    <section class="features">
+
+        <div class="container">
+
+
+            <div class="section-tag">
+                Intelligent Monitoring
+            </div>
+
+
+            <h2 class="section-title">
+
+                One system.
+
+                <span class="gradient-text">
+                    Multiple safety signals.
+                </span>
+
+            </h2>
+
+
+            <p class="section-description">
+
+                DriveGuard AI continuously analyses critical facial and behavioural
+
+                indicators to understand the driver's alertness level in real time.
+
+            </p>
+
+
+
+            <div class="feature-grid">
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </div>
+
+                    <h3>Eye Closure Analysis</h3>
+
+                    <p>
+
+                        Measures Eye Aspect Ratio and monitors prolonged eye closure
+
+                        to identify possible drowsiness and reduced alertness.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-eye-low-vision"></i>
+
+                    </div>
+
+                    <h3>Blink Monitoring</h3>
+
+                    <p>
+
+                        Tracks blink behaviour and detects frequent blinking patterns
+
+                        that may indicate increasing driver fatigue.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-face-tired"></i>
+
+                    </div>
+
+                    <h3>Yawn Detection</h3>
+
+                    <p>
+
+                        Uses Mouth Aspect Ratio to recognise yawning behaviour and
+
+                        identify visible signs of tiredness.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+                    <h3>AI Fatigue Prediction</h3>
+
+                    <p>
+
+                        A trained machine learning model evaluates multiple driver
+
+                        behaviour features for intelligent fatigue classification.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-person-rays"></i>
+
+                    </div>
+
+                    <h3>Driver Detection</h3>
+
+                    <p>
+
+                        YOLO-based person detection identifies the driver and creates
+
+                        a visual bounding box for continuous monitoring.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-volume-high"></i>
+
+                    </div>
+
+                    <h3>Instant Audio Alert</h3>
+
+                    <p>
+
+                        Activates an immediate warning alarm when fatigue behaviour
+
+                        is detected, helping the driver respond quickly.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FATIGUE PARAMETERS
+    ========================== -->
+
+    <section class="section threshold-section">
+
+
+        <div class="container">
+
+
+            <div class="center-heading">
+
+
+                <div class="section-tag">
+
+                    Behavioural Indicators
+
+                </div>
+
+
+                <h2 class="section-title">
+
+
+                    How the system
+
+
+                    <span class="gradient-text">
+
+                        understands fatigue.
+
+                    </span>
+
+
+                </h2>
+
+
+                <p class="section-description">
+
+
+                    Multiple facial and behavioural measurements are continuously
+
+                    evaluated to identify changes in driver alertness.
+
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="threshold-grid">
+
+
+                <div class="threshold-card">
+
+
+                    <div class="threshold-icon">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </div>
+
+
+                    <h3>Eye Aspect Ratio</h3>
+
+
+                    <div class="threshold-value">
+
+                        &lt; 0.23
+
+                    </div>
+
+
+                    <p>
+
+                        EAR values below the configured threshold indicate eye
+
+                        closure and are used for blink and prolonged closure analysis.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="threshold-card">
+
+
+                    <div class="threshold-icon">
+
+                        <i class="fa-solid fa-face-tired"></i>
+
+                    </div>
+
+
+                    <h3>Mouth Aspect Ratio</h3>
+
+
+                    <div class="threshold-value">
+
+                        &gt; 0.55
+
+                    </div>
+
+
+                    <p>
+
+                        MAR values above the threshold indicate increased mouth
+
+                        opening and support real-time yawn identification.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="threshold-card">
+
+
+                    <div class="threshold-icon">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+
+                    <h3>Eye Closure Duration</h3>
+
+
+                    <div class="threshold-value">
+
+                        ≥ 1.5s
+
+                    </div>
+
+
+                    <p>
+
+                        Continuous eye closure for 1.5 seconds or more is considered
+
+                        a strong fatigue indicator by the detection pipeline.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="threshold-card">
+
+
+                    <div class="threshold-icon">
+
+                        <i class="fa-solid fa-eye-low-vision"></i>
+
+                    </div>
+
+
+                    <h3>Blink Frequency</h3>
+
+
+                    <div class="threshold-value">
+
+                        ≥ 5
+
+                    </div>
+
+
+                    <p>
+
+                        Frequent blinking is monitored as an additional behavioural
+
+                        feature for identifying reduced driver alertness.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         MODEL ANALYSIS
+    ========================== -->
+
+    <section class="section analysis-section"
+             id="model-analysis">
+
+
+        <div class="container">
+
+
+            <div class="analysis-heading">
+
+
+                <div class="section-tag">
+
+                    Model Performance Analysis
+
+                </div>
+
+
+                <h2 class="section-title">
+
+
+                    Comparative machine learning
+
+
+                    <span class="gradient-text">
+
+                        evaluation.
+
+                    </span>
+
+
+                </h2>
+
+
+                <p class="section-description">
+
+
+                    Random Forest and XGBoost models are evaluated using accuracy,
+
+                    precision, recall, F1 score, AUC, learning behaviour and feature
+
+                    importance to understand their fatigue classification capability.
+
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- CHART 1 -->
+
+            <div class="chart-card">
+
+
+                <div class="chart-content">
+
+
+                    <div class="chart-number">
+
+                        ANALYSIS 01 · PERFORMANCE METRICS
+
+                    </div>
+
+
+                    <h3>
+
+                        Random Forest and XGBoost Performance Comparison
+
+                    </h3>
+
+
+                    <p>
+
+                        Both models achieve strong classification performance across
+
+                        accuracy, precision, recall and F1 score. XGBoost demonstrates
+
+                        a slightly higher cross-validation accuracy, while both models
+
+                        maintain almost perfect precision and AUC performance.
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="chart-image">
+
+
+                    <img
+
+                        src="{{ url_for('static', filename='01_combined_model_performance.png') }}"
+
+                        alt="Random Forest and XGBoost Performance Comparison"
+
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CHART 2 -->
+
+            <div class="chart-card">
+
+
+                <div class="chart-content">
+
+
+                    <div class="chart-number">
+
+                        ANALYSIS 02 · LEARNING CURVE
+
+                    </div>
+
+
+                    <h3>
+
+                        Combined Learning Curve Analysis
+
+                    </h3>
+
+
+                    <p>
+
+                        The learning curve illustrates the behaviour of both models
+
+                        as the number of training samples increases. Validation
+
+                        performance improves significantly with additional data and
+
+                        converges near the training accuracy, indicating strong model
+
+                        learning and stable classification performance.
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="chart-image">
+
+
+                    <img
+
+                        src="{{ url_for('static', filename='02_combined_learning_curve.png') }}"
+
+                        alt="Combined Random Forest and XGBoost Learning Curve"
+
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- TWO COLUMN CHARTS -->
+
+            <div class="chart-grid">
+
+
+
+                <!-- CHART 3 -->
+
+                <div class="chart-card">
+
+
+                    <div class="chart-content">
+
+
+                        <div class="chart-number">
+
+                            ANALYSIS 03 · TRAINING BEHAVIOUR
+
+                        </div>
+
+
+                        <h3>
+
+                            XGBoost Accuracy and Loss Analysis
+
+                        </h3>
+
+
+                        <p>
+
+                            XGBoost maintains consistently high training and
+
+                            validation accuracy. The reduction in log loss across
+
+                            boosting iterations indicates progressive model
+
+                            optimisation and stable convergence.
+
+                        </p>
+
+
+                    </div>
+
+
+                    <div class="chart-image">
+
+
+                        <img
+
+                            src="{{ url_for('static', filename='03_xgboost_accuracy_loss.png') }}"
+
+                            alt="XGBoost Training Accuracy and Loss Analysis"
+
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- CHART 4 -->
+
+                <div class="chart-card">
+
+
+                    <div class="chart-content">
+
+
+                        <div class="chart-number">
+
+                            ANALYSIS 04 · ROC EVALUATION
+
+                        </div>
+
+
+                        <h3>
+
+                            ROC Curve and AUC Comparison
+
+                        </h3>
+
+
+                        <p>
+
+                            The ROC curves remain close to the upper-left boundary,
+
+                            demonstrating excellent discrimination between fatigue
+
+                            classes. Both models achieve AUC values above 0.999,
+
+                            indicating highly effective classification.
+
+                        </p>
+
+
+                    </div>
+
+
+                    <div class="chart-image">
+
+
+                        <img
+
+                            src="{{ url_for('static', filename='04_combined_roc_curve.png') }}"
+
+                            alt="Random Forest and XGBoost ROC Curve"
+
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CHART 5 -->
+
+            <div class="chart-card">
+
+
+                <div class="chart-content">
+
+
+                    <div class="chart-number">
+
+                        ANALYSIS 05 · FEATURE INTERPRETATION
+
+                    </div>
+
+
+                    <h3>
+
+                        Fatigue Feature Importance Comparison
+
+                    </h3>
+
+
+                    <p>
+
+                        Feature importance analysis identifies Yawn Count as the
+
+                        strongest fatigue indicator for both models. Eye Closed
+
+                        Duration also contributes significantly, particularly in the
+
+                        XGBoost model. Blink Count, MAR and EAR provide additional
+
+                        behavioural evidence for the final fatigue classification.
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="chart-image">
+
+
+                    <img
+
+                        src="{{ url_for('static', filename='05_combined_feature_importance.png') }}"
+
+                        alt="Fatigue Feature Importance Comparison"
+
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         RESULT SUMMARY
+    ========================== -->
+
+    <section class="result-section">
+
+
+        <div class="container result-grid">
+
+
+            <div>
+
+
+                <div class="section-tag">
+
+                    Analytical Conclusion
+
+                </div>
+
+
+                <h2 class="section-title">
+
+
+                    Strong performance for
+
+
+                    <span class="gradient-text">
+
+                        intelligent fatigue recognition.
+
+                    </span>
+
+
+                </h2>
+
+
+                <p class="section-description">
+
+
+                    The comparative evaluation demonstrates that the selected
+
+                    behavioural fatigue features provide strong separation between
+
+                    alert and fatigued driver states.
+
+
+                </p>
+
+
+
+                <div class="result-points">
+
+
+                    <div class="result-point">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Random Forest and XGBoost achieve high classification accuracy.
+
+                    </div>
+
+
+                    <div class="result-point">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        ROC analysis demonstrates excellent class discrimination.
+
+                    </div>
+
+
+                    <div class="result-point">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Yawn Count is identified as the most influential fatigue feature.
+
+                    </div>
+
+
+                    <div class="result-point">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Multi-feature monitoring supports reliable real-time fatigue detection.
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="result-cards">
+
+
+                <div class="result-card">
+
+                    <h3>99.75%</h3>
+
+                    <p>
+
+                        Overall classification accuracy demonstrated by the
+
+                        comparative model evaluation.
+
+                    </p>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <h3>100%</h3>
+
+                    <p>
+
+                        Precision performance achieved in the evaluated
+
+                        fatigue classification results.
+
+                    </p>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <h3>0.999+</h3>
+
+                    <p>
+
+                        AUC values indicating excellent fatigue class
+
+                        discrimination capability.
+
+                    </p>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <h3>5</h3>
+
+                    <p>
+
+                        Core behavioural fatigue features evaluated by the
+
+                        machine learning models.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         CTA
+    ========================== -->
+
+    <section class="cta-section">
+
+
+        <div class="container">
+
+
+            <div class="cta-box">
+
+
+                <h2>
+
+                    Experience the analysis in real time.
+
+                </h2>
+
+
+                <p>
+
+                    Launch the DriveGuard AI monitoring pipeline to analyse eye
+
+                    behaviour, mouth movement, blinking and fatigue indicators
+
+                    through the live camera system.
+
+                </p>
+
+
+                <a href="{{ url_for('prediction') }}"
+                   class="cta-btn">
+
+
+                    <i class="fa-solid fa-video"></i>
+
+
+                    Start Live Monitoring
+
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+
+        <div class="container footer-container">
+
+
+            <div class="footer-logo">
+
+                DriveGuard <span>AI</span>
+
+            </div>
+
+
+            <div class="footer-text">
+
+                AI-Powered Driver Fatigue Detection & Monitoring System
+
+            </div>
+
+
+            <div class="footer-text">
+
+                Computer Vision · Machine Learning · Driver Safety
+
+            </div>
+
+
+        </div>
+
+
+    </footer>
+
+
+</body>
+
+</html>
